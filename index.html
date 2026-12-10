@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Никита: учусь делать сайты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+
+    <!-- ===== ВЕРХНИЙ БЛОК ===== -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">System / Web Creator</span>
+        <h1>Никита</h1>
+        <p class="intro">Учусь делать сайты и веб-приложения. Создаю цифровые интерфейсы будущего.</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Ночной неоновый город">
+      </div>
+    </section>
+
+    <!-- ===== ЧЕМ ЗАНИМАЮСЬ ===== -->
+    <h2>Чем занимаюсь</h2>
+    <ul>
+      <li>Изучаю HTML, CSS и JavaScript</li>
+      <li>Делаю сайты вместе с ИИ и проверяю каждую строку кода</li>
+      <li>Учу английский, чтобы читать документацию</li>
+    </ul>
+
+    <!-- ===== МОИ ЦЕЛИ ===== -->
+    <h2>Мои цели</h2>
+    <ul>
+      <li>Научиться самостоятельно создавать сайты</li>
+      <li>Освоить HTML, CSS и JavaScript</li>
+      <li>Сделать свой первый веб-проект</li>
+    </ul>
+
+    <a class="button projects-button" href="projects.html">Мои проекты</a>
+
+    <!-- ===== КОНТАКТЫ =====
+         ЗАМЕНИТЕ значения на свои. href — это адрес ссылки, текст между тегами — то, что видно на странице. -->
+    <section class="contacts">
+      <h2>Написать мне</h2>
+      <p>Telegram: <a href="">Никита</a></p>
+      <p>Почта: <a href="">Никита@Nmail.ruk</a></p>
+    </section>
+
+    <footer>
+      Сделано во время обучения веб-разработке.
+    </footer>
+
+  </main>
+  <script>
+    const projectsButton = document.querySelector(".projects-button");
+
+    projectsButton.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      event.preventDefault();
+      projectsButton.classList.add("is-activated");
+      window.setTimeout(() => {
+        window.location.href = projectsButton.href;
+      }, 180);
+    });
+
+    window.addEventListener("pageshow", () => {
+      projectsButton.classList.remove("is-activated");
+    });
+  </script>
+</body>
+</html>
